@@ -1,1 +1,1 @@
-# ITLG POO - Mathis Hanen
+# ITLG - Programmation Orienté Objet - Mathis Hanen
