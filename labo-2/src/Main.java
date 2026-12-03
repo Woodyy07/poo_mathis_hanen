@@ -18,7 +18,7 @@ public class Main {
                 case 2 -> exercice2(sc);
                 case 3 -> exercice3(sc);
                 case 4 -> exercice4(sc);
-                case 5 -> exercice5();
+                case 5 -> exercice5(sc);
                 case 6 -> exercice6();
                 case 7 -> exercice7();
                 case 8 -> exercice8();
@@ -77,8 +77,34 @@ public class Main {
         }
     }
 
-    private static void exercice5() {
-        System.out.println("Bonjour l'atelier !");
+    private static void exercice5(Scanner sc) {
+        boolean running= true;
+        boolean s = false;
+        System.out.println("1. Démarrer 2. Arrêter 3. État 0. Quitter");
+
+        while (running) {
+            System.out.print("Choix: ");
+            int n = Integer.parseInt(sc.nextLine());
+
+            switch (n) {
+                case 0 -> running = false;
+                case 1 -> {
+                    s = true;
+                    System.out.println("Machine démarrée");
+                }
+                case 2 -> {
+                    s = false;
+                    System.out.println("Machine arrêtée");
+                }
+                case 3 -> {
+                    if (s) {
+                        System.out.println("Machine en marche");
+                    } else {
+                        System.out.println("Machine à l'arrêt");
+                    }
+                }
+            }
+        }
     }
 
     private static void exercice6() {
