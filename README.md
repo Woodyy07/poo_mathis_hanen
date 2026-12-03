@@ -4,6 +4,9 @@
 
 ## Structure
 
+> 1 dossier par semaine | E.g. "oop-2/" pour la semaine 2
+
+```
 root/
 ├── .gitignore
 ├── oop-2/
@@ -19,5 +22,4 @@ root/
 │   ├── .idea/
 │   └── oop-3.iml
 └── README
-
-> 1 dossier par semaine | E.g. "oop-2/" pour la semaine 2
+```
