@@ -16,8 +16,8 @@ public class Main {
                 }
                 case 1 -> exercice1();
                 case 2 -> exercice2(sc);
-                case 3 -> exercice3();
-                case 4 -> exercice4();
+                case 3 -> exercice3(sc);
+                case 4 -> exercice4(sc);
                 case 5 -> exercice5();
                 case 6 -> exercice6();
                 case 7 -> exercice7();
@@ -29,11 +29,11 @@ public class Main {
         }
     }
 
-    public static void exercice1() {
+    private static void exercice1() {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice2(Scanner sc) {
+    private static void exercice2(Scanner sc) {
         System.out.print("Pression (bar): ");
         double p = Double.parseDouble(sc.nextLine());
         double b = p * 14.5038;
@@ -46,35 +46,44 @@ public class Main {
         System.out.printf("%.2f°C = %.2f°F = %.2fK\n", t, f, k);
     }
 
-    public static void exercice3() {
+    private static void exercice3(Scanner sc) {
+        System.out.print("Pièces: ");
+        int p = Integer.parseInt(sc.nextLine());
+        System.out.print("Durée (min): ");
+        int d = Integer.parseInt(sc.nextLine());
+        double h = d / 60.0;
+        double s = p / h;
+        int c = p / 24;
+        int r = p % 24;
+        System.out.printf("%.2f pièces/h\n", s);
+        System.out.printf("%d caisses pleines, %d pièces restantes\n", c, r);
+    }
+
+    private static void exercice4(Scanner sc) {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice4() {
+    private static void exercice5() {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice5() {
+    private static void exercice6() {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice6() {
+    private static void exercice7() {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice7() {
+    private static void exercice8() {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice8() {
+    private static void exercice9() {
         System.out.println("Bonjour l'atelier !");
     }
 
-    public static void exercice9() {
-        System.out.println("Bonjour l'atelier !");
-    }
-
-    public static void exercice10() {
+    private static void exercice10() {
         System.out.println("Bonjour l'atelier !");
     }
 }
