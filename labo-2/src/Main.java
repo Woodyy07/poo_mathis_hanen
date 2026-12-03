@@ -51,16 +51,30 @@ public class Main {
         int p = Integer.parseInt(sc.nextLine());
         System.out.print("Durée (min): ");
         int d = Integer.parseInt(sc.nextLine());
+
         double h = d / 60.0;
         double s = p / h;
         int c = p / 24;
         int r = p % 24;
+
         System.out.printf("%.2f pièces/h\n", s);
         System.out.printf("%d caisses pleines, %d pièces restantes\n", c, r);
     }
 
     private static void exercice4(Scanner sc) {
-        System.out.println("Bonjour l'atelier !");
+        final int c = 50;
+        final double t = 0.05;
+        System.out.print("Cote mesurée: ");
+        double m = Double.parseDouble(sc.nextLine());
+        double e = m - c;
+
+        if (m <= c + t && m >= c - t) {
+            System.out.printf("CONFORME (écart: %.2fmm)\n", e);
+        } else if (e < 0) {
+            System.out.printf("TROP COURT (écart: %.2fmm)\n", e);
+        } else if (e > 0) {
+            System.out.printf("TROP LONG (écart: %.2fmm)\n", e);
+        }
     }
 
     private static void exercice5() {
