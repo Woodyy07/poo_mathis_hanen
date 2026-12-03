@@ -4,7 +4,7 @@
 
 ## Structure
 
-> 1 dossier par semaine | E.g. "oop-2/" pour la semaine 2
+> 1 dossier par semaine (Ex: "oop-2/" pour la semaine 2)
 
 ```
 root/
