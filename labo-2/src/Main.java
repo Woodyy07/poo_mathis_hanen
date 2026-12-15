@@ -178,7 +178,38 @@ public class Main {
     }
 
     private static void exercice9() {
-        System.out.println("Bonjour l'atelier !");
+        int pieces, minutes, produites, rebuts;
+        double cote, nominal, tol;
+
+        pieces = 120; minutes = 60;
+        produites = 200; rebuts = 8;
+        cote = 50.02; nominal = 50.0; tol = 0.05;
+        System.out.printf("Pièces : %d, minutes : %d%n", pieces, minutes);
+        System.out.printf("Produites : %d, rebuts : %d%n", produites, rebuts);
+        System.out.printf("Cote : %.2f, nominal : %.1f, tolérance : %.2f%n", cote, nominal, tol);
+        System.out.printf("Cadence : %.1f p/h%n", Calculs.cadenceHoraire(pieces, minutes));
+        System.out.printf("Taux de rebut : %.1f %%%n", Calculs.tauxRebut(produites, rebuts));
+        System.out.printf("%.2f dans la tolérance : %b%n", cote, Calculs.dansTolerance(cote, nominal, tol));
+
+        pieces = 50; minutes = 30;
+        produites = 1000; rebuts = 0;
+        cote = 49.90; nominal = 50.0; tol = 0.05;
+        System.out.printf("Pièces : %d, minutes : %d%n", pieces, minutes);
+        System.out.printf("Produites : %d, rebuts : %d%n", produites, rebuts);
+        System.out.printf("Cote : %.2f, nominal : %.1f, tolérance : %.2f%n", cote, nominal, tol);
+        System.out.printf("Cadence : %.1f p/h%n", Calculs.cadenceHoraire(pieces, minutes));
+        System.out.printf("Taux de rebut : %.1f %%%n", Calculs.tauxRebut(produites, rebuts));
+        System.out.printf("%.2f dans la tolérance : %b%n", cote, Calculs.dansTolerance(cote, nominal, tol));
+
+        pieces = 10; minutes = 0;
+        produites = 0; rebuts = 0;
+        cote = 50.10; nominal = 50.0; tol = 0.05;
+        System.out.printf("Pièces : %d, minutes : %d%n", pieces, minutes);
+        System.out.printf("Produites : %d, rebuts : %d%n", produites, rebuts);
+        System.out.printf("Cote : %.2f, nominal : %.1f, tolérance : %.2f%n", cote, nominal, tol);
+        System.out.printf("Cadence : %.1f p/h%n", Calculs.cadenceHoraire(pieces, minutes));
+        System.out.printf("Taux de rebut : %.1f %%%n", Calculs.tauxRebut(produites, rebuts));
+        System.out.printf("%.2f dans la tolérance : %b%n", cote, Calculs.dansTolerance(cote, nominal, tol));
     }
 
     private static void exercice10() {
@@ -187,12 +218,17 @@ public class Main {
 }
 
 class Calculs {
-    private static double cadenceHoraire(int pieces, int minutes) {
+    public static double cadenceHoraire(int pieces, int minutes) {
         if (minutes == 0) return 0;
         return (double) pieces / minutes * 60.0;
     }
 
-    private static double tauxRebut(int produites, int rebuts) {
-        
+    public static double tauxRebut(int produites, int rebuts) {
+        if (produites == 0) return 0;
+        return (double) rebuts / produites * 100.0;
+    }
+
+    public static boolean dansTolerance(double cote, double nominal, double tol) {
+        return cote <= nominal + tol && cote >= nominal - tol;
     }
 }
