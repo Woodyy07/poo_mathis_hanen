@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -20,8 +23,8 @@ public class Main {
                 case 4 -> exercice4(sc);
                 case 5 -> exercice5(sc);
                 case 6 -> exercice6();
-                case 7 -> exercice7();
-                case 8 -> exercice8();
+                case 7 -> exercice7(sc);
+                case 8 -> exercice8(sc);
                 case 9 -> exercice9();
                 case 10 -> exercice10();
                 default -> System.out.println("Pas d'exercice correspondant!");
@@ -108,15 +111,70 @@ public class Main {
     }
 
     private static void exercice6() {
-        System.out.println("Bonjour l'atelier !");
+        final double[] values = {72.1, 75.4, 81.0, 79.8, 91.2, 88.5, 76.0, 74.3};
+        double[] sorted = Arrays.stream(values).sorted().toArray();
+        
+        double min = sorted[0];
+        double max = sorted[7];
+        double mean = Arrays.stream(sorted).average().orElse(0.0);
+        int n = (int) Arrays.stream(sorted).filter(v -> v >= 85.0).count();
+        String s = Arrays.toString(sorted);
+        
+        System.out.printf("Min : %.1f Max : %.1f Moyenne : %.2f\n%d mesure(s) au-dessus de 85°C\n%s\n", min, max, mean, n, s);
     }
 
-    private static void exercice7() {
-        System.out.println("Bonjour l'atelier !");
+    private static void exercice7(Scanner sc) {
+        List<String> refs = new ArrayList<>();
+        System.out.print("Référence : ");
+        String ref = sc.nextLine();
+
+        if (ref.isEmpty()) System.out.println("Aucune référence!");
+        
+        while (!ref.isEmpty()) {
+            if (refs.contains(ref)) {
+                System.out.println("Déjà présente");
+            } else {
+                refs.add(ref);
+            }
+            System.out.print("Référence : ");
+            ref = sc.nextLine();
+        }
+        int n = refs.size();
+        System.out.printf("%d référence(s) :\n", n);
+        for (int i = 0; i < n; i++) {
+            System.out.printf("  - %s\n", refs.get(i));
+        }
     }
 
-    private static void exercice8() {
-        System.out.println("Bonjour l'atelier !");
+    private static int indexDe(List<String> refs, String ref) {
+        // inutile mais demandé donc bon
+        return refs.indexOf(ref);
+    }
+
+    private static List<String> contenant(List<String> refs, String morceau) {
+        String m = morceau.toLowerCase();
+        // j'imagine qu'on peut pas utiliser stream() ou toutes les méthodes de List donc on va faire une autre version
+        // return refs.stream().filter(ref -> ref.toLowerCase().contains(m)).toList();
+        List<String> resultat = new ArrayList<>();
+        for (String ref : refs) {
+            if (ref.toLowerCase().contains(m)) {
+                resultat.add(ref);
+            }
+        }
+        return resultat;
+    }
+
+    private static void exercice8(Scanner sc) {
+        List<String> refs = List.of("VIS-M6-120", "ecrou-M6", "VIS-M8-040", "Rondelle-M6", "boulon-M10", "VIS-M10-200");
+
+        System.out.print("Recherche (<Enter> pour quitter) : ");
+        String ref = sc.nextLine();
+
+        while (!ref.isEmpty()) {
+            System.out.println(contenant(refs, ref));
+            System.out.print("Recherche (<Enter> pour quitter) : ");
+            ref = sc.nextLine();
+        }
     }
 
     private static void exercice9() {
@@ -125,5 +183,16 @@ public class Main {
 
     private static void exercice10() {
         System.out.println("Bonjour l'atelier !");
+    }
+}
+
+class Calculs {
+    private static double cadenceHoraire(int pieces, int minutes) {
+        if (minutes == 0) return 0;
+        return (double) pieces / minutes * 60.0;
+    }
+
+    private static double tauxRebut(int produites, int rebuts) {
+        
     }
 }
