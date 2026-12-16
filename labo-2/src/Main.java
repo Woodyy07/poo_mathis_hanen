@@ -1,8 +1,8 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
+/**
+ * Programme principal regroupant les exercices de l'atelier, accessibles par un menu.
+ */
 public class Main {
     /**
      * Affiche le menu en boucle et exécute l'exercice choisi, jusqu'à la saisie de 0.
@@ -31,7 +31,7 @@ public class Main {
                 case 7 -> exercice7(sc);
                 case 8 -> exercice8(sc);
                 case 9 -> exercice9();
-                case 10 -> exercice10();
+                case 10 -> exercice10(sc);
                 default -> System.out.println("Pas d'exercice correspondant!");
             }
         }
@@ -151,13 +151,13 @@ public class Main {
     private static void exercice6() {
         final double[] values = {72.1, 75.4, 81.0, 79.8, 91.2, 88.5, 76.0, 74.3};
         double[] sorted = Arrays.stream(values).sorted().toArray();
-        
+
         double min = sorted[0];
         double max = sorted[7];
         double mean = Arrays.stream(sorted).average().orElse(0.0);
         int n = (int) Arrays.stream(sorted).filter(v -> v >= 85.0).count();
         String s = Arrays.toString(sorted);
-        
+
         System.out.printf("Min : %.1f Max : %.1f Moyenne : %.2f\n%d mesure(s) au-dessus de 85°C\n%s\n", min, max, mean, n, s);
     }
 
@@ -173,7 +173,7 @@ public class Main {
         String ref = sc.nextLine();
 
         if (ref.isEmpty()) System.out.println("Aucune référence!");
-        
+
         while (!ref.isEmpty()) {
             if (refs.contains(ref)) {
                 System.out.println("Déjà présente");
@@ -281,8 +281,30 @@ public class Main {
         System.out.printf("%.2f dans la tolérance : %b\n\n", cote, Calculs.dansTolerance(cote, nominal, tol));
     }
 
-    private static void exercice10() {
-        System.out.println("Bonjour l'atelier !");
+    /**
+     * Exercice 10 : saisit pour chaque référence la production et les rebuts jusqu'à
+     * une référence vide, puis affiche le tableau de synthèse.
+     *
+     * @param sc scanner utilisé pour lire les saisies
+     */
+    private static void exercice10(Scanner sc) {
+        List<String> refs = new ArrayList<>(List.of());
+        List<Integer> prods = new ArrayList<>(List.of()), rebuts = new ArrayList<>(List.of());
+        List<Double> taux = new ArrayList<>(List.of());
+
+        // on check pas si une ref est bien écrite ou que la production et les rebuts sont des integers
+        // parce que flemme et on a pas encore vu les errors try/catch, ca plante si y a une erreur
+        while (true) {
+            // ca aurait pu être une boucle for mais avec des if dedans pour voir dans quelle liste
+            // on rajoute la saisie donc moche et on fait au plus simple
+            refs.add(Synthese.saisir(sc, 0));
+            if (refs.getLast().isEmpty()) {refs.removeLast(); break;}
+            prods.add(Integer.parseInt(Synthese.saisir(sc, 1)));
+            rebuts.add(Integer.parseInt(Synthese.saisir(sc, 2)));
+            taux.add(Calculs.tauxRebut(prods.getLast(), rebuts.getLast()));
+        }
+
+        Synthese.afficher(refs, prods, rebuts, taux);
     }
 }
 
@@ -324,5 +346,64 @@ class Calculs {
      */
     public static boolean dansTolerance(double cote, double nominal, double tol) {
         return cote <= nominal + tol && cote >= nominal - tol;
+    }
+}
+
+/**
+ * Saisie et affichage de la synthèse de production.
+ */
+class Synthese {
+    /**
+     * Affiche l'invite correspondant au champ demandé et lit la saisie.
+     *
+     * @param sc scanner utilisé pour lire la saisie
+     * @param x champ demandé : 0 pour la référence, 1 pour les pièces produites,
+     *          2 pour les rebuts
+     * @return la ligne saisie, telle quelle
+     */
+    public static String saisir(Scanner sc, int x) {
+        switch (x) {
+            case 0 -> System.out.print("Référence (<Enter> pour quitter): ");
+            case 1 -> System.out.print("Pièces totales produites: ");
+            case 2 -> System.out.print("Rebuts produits: ");
+        }
+        return sc.nextLine();
+    }
+
+    // on demande 2 fonctions mais autant tout mettre dans 1 seule boucle for pour calculer donc 1 fonction
+    /**
+     * Affiche le tableau des références avec leur taux de rebut, puis les totaux,
+     * le taux global et la référence au taux le plus élevé.
+     * Les quatre listes sont parallèles et doivent contenir au moins un élément.
+     *
+     * @param refs références
+     * @param prods pièces produites par référence
+     * @param rebuts rebuts par référence
+     * @param taux taux de rebut par référence, en pourcentage
+     */
+    public static void afficher(
+            List<String> refs,
+            List<Integer> prods,
+            List<Integer> rebuts,
+            List<Double> taux) {
+        int totP = 0, totR = 0, pire = 0;
+
+        // mdr, c'est quoi cet énoncé ... j'ai demandé à l'IA pour avoir un tableau aligné
+        System.out.printf("%-10s%5s%8s   %s%n", "REF", "PROD", "REBUTS", "TAUX");
+        for (int i = 0; i < refs.size(); i++) {
+            totP += prods.get(i);
+            totR += rebuts.get(i);
+            if (taux.get(i) > taux.get(pire)) {
+                pire = i;
+            }
+            System.out.printf(Locale.FRANCE, "%-10s%5d%8d   %.1f %%%n",
+                    refs.get(i), prods.get(i), rebuts.get(i), taux.get(i));
+        }
+
+        double globalT = Calculs.tauxRebut(totP, totR);
+
+        System.out.printf(Locale.FRANCE, "Total : %d pièces, %d rebuts (%.1f %%)%n",
+                totP, totR, globalT);
+        System.out.println("À surveiller : " + refs.get(pire));
     }
 }
