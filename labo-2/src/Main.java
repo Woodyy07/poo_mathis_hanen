@@ -42,6 +42,7 @@ public class Main {
      */
     private static void exercice1() {
         System.out.println("Bonjour l'atelier !");
+        System.out.println("Java " + System.getProperty("java.version"));
     }
 
     /**
@@ -75,14 +76,15 @@ public class Main {
         System.out.print("Durée (min): ");
         int d = Integer.parseInt(sc.nextLine());
         if (d == 0) System.out.println("La durée ne peut pas valoir 0 !");
+        else {
+            double h = d / 60.0;
+            double s = p / h;
+            int c = p / 24;
+            int r = p % 24;
 
-        double h = d / 60.0;
-        double s = p / h;
-        int c = p / 24;
-        int r = p % 24;
-
-        System.out.printf("%.2f pièces/h\n", s);
-        System.out.printf("%d caisses pleines, %d pièces restantes\n", c, r);
+            System.out.printf("%.2f pièces/h\n", s);
+            System.out.printf("%d caisses pleines, %d pièces restantes\n", c, r);
+        }
     }
 
     /**
@@ -302,6 +304,11 @@ public class Main {
             prods.add(Integer.parseInt(Synthese.saisir(sc, 1)));
             rebuts.add(Integer.parseInt(Synthese.saisir(sc, 2)));
             taux.add(Calculs.tauxRebut(prods.getLast(), rebuts.getLast()));
+        }
+
+        if (refs.isEmpty()) {
+            System.out.println("Aucune machine saisie !");
+            return;
         }
 
         Synthese.afficher(refs, prods, rebuts, taux);
